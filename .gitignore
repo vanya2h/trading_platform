@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+/app/generated/prisma
+data/
+/.react-router
+.env
+.env.*

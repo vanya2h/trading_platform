@@ -1,0 +1,27 @@
+CREATE TABLE "Trade" (
+    "id" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+    "thesis" TEXT NOT NULL DEFAULT '',
+    "setupType" TEXT NOT NULL DEFAULT '',
+    "timeframe" TEXT NOT NULL DEFAULT '',
+    "marketCondition" TEXT NOT NULL DEFAULT '',
+    "plannedRR" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "emotionalStateEntry" INTEGER NOT NULL DEFAULT 3,
+    "riskPercent" DOUBLE PRECISION NOT NULL DEFAULT 1,
+    "checklist" TEXT NOT NULL DEFAULT '[]',
+    "asset" TEXT NOT NULL DEFAULT '',
+    "direction" TEXT NOT NULL DEFAULT 'long',
+    "entryPrice" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "stopPrice" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "positionSize" DOUBLE PRECISION NOT NULL DEFAULT 0,
+    "status" TEXT NOT NULL DEFAULT 'open',
+    "exitPrice" DOUBLE PRECISION,
+    "exitReason" TEXT,
+    "followedPlan" BOOLEAN,
+    "emotionalStateExit" INTEGER,
+    "notes" TEXT,
+    "pnlR" DOUBLE PRECISION,
+
+    CONSTRAINT "Trade_pkey" PRIMARY KEY ("id")
+);

@@ -1,0 +1,2 @@
+ALTER TABLE "Trade" DROP COLUMN IF EXISTS "plannedRR";
+ALTER TABLE "Trade" DROP COLUMN IF EXISTS "riskPercent";

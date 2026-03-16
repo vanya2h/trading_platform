@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Trade {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tradeAt   DateTime @default(now())
+
+  // Pre-trade
+  thesis              String @default("")
+  setupType           String @default("")
+  timeframe           String @default("")
+  marketCondition     String @default("")
+  emotionalStateEntry Int    @default(3)
+
+  // Checklist items serialized as JSON string
+  checklist String @default("[]")
+
+  // Entry
+  asset            String @default("")
+  direction        String @default("long")
+  entryPrice       Float  @default(0)
+  stopPrice        Float  @default(0)
+  takeProfitPrice  Float?
+  positionSize     Float  @default(0)
+
+  // Status: "open" | "closed"
+  status String @default("open")
+
+  // Exit (null until closed)
+  exitPrice          Float?
+  exitReason         String?
+  followedPlan       Boolean?
+  emotionalStateExit Int?
+  notes              String?
+
+  // Computed at close: R-multiple
+  pnlR Float?
+}
+
+model Settings {
+  id             String @id @default("default")
+  accountBalance Float  @default(0)
+}
